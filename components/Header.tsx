@@ -9,7 +9,7 @@ export function Header({ onHome }: Props) {
       <button
         type="button"
         onClick={onHome}
-        aria-label="Movie Metric home"
+        aria-label="Movie Metric by Kayla Chong, home"
         className="flex cursor-pointer items-center gap-3"
       >
         <Image
@@ -28,8 +28,11 @@ export function Header({ onHome }: Props) {
           unoptimized
           className="hidden h-12 w-auto dark:block"
         />
-        <span className="font-display text-xl tracking-tight">
-          Movie Metric
+        <span className="text-left">
+          <span className="block font-display text-xl leading-tight tracking-tight">
+            Movie Metric
+          </span>
+          <span className="block text-sm text-muted">by Kayla Chong</span>
         </span>
       </button>
 
