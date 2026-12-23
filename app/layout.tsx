@@ -16,6 +16,7 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: "Movie Metric",
+  authors: [{ name: "Kayla Chong" }],
   description:
     "Compare up to 5 movies side by side by their IMDb, Rotten Tomatoes and Metacritic scores.",
 };
