@@ -94,7 +94,7 @@ export function SearchBar({ inputRef, addedIds, isFull, onPick }: Props) {
     <div className="fixed inset-x-0 bottom-0 z-10 bg-linear-to-t from-page from-70% px-5 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <div className="relative mx-auto max-w-xl">
         {showPanel && (
-          <div className="absolute inset-x-0 bottom-full mb-2 max-h-[min(24rem,38dvh)] overflow-y-auto rounded-xl border border-line bg-surface p-1.5 shadow-lg shadow-black/40">
+          <div className="absolute inset-x-0 bottom-full mb-2 max-h-[min(24rem,38dvh)] overflow-y-auto rounded-xl border border-line bg-surface p-1.5 shadow-lg shadow-black/20">
             {showResults ? (
               <>
                 {isFull && (

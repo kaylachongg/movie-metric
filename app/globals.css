@@ -1,22 +1,54 @@
 @import "tailwindcss";
 
+/* The theme script in app/layout.tsx sets data-theme before the first paint. */
+:root {
+  --page: #ffffff;
+  --surface: #f3f3f5;
+  --raised: #e9e9ed;
+  --line: #cfcfd6;
+  --ink: #121216;
+  --muted: #5c5e69;
+  --best-ink: #8a5b00;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --page: #0e0f12;
+  --surface: #17181d;
+  --raised: #212329;
+  --line: #32343d;
+  --ink: #f2f2f4;
+  --muted: #a0a2ad;
+  --best-ink: #f3c053;
+  color-scheme: dark;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
-}
-
-@theme {
-  --color-page: #0e0f12;
-  --color-surface: #17181d;
-  --color-raised: #212329;
-  --color-line: #32343d;
-  --color-ink: #f2f2f4;
-  --color-muted: #a0a2ad;
+  --font-display: var(--font-montserrat);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
   /* Reserved for the best score, so it always means the same thing. */
   --color-best: #f3c053;
+  --color-on-best: #1d1503;
+  --color-best-ink: var(--best-ink);
 }
 
-html {
-  color-scheme: dark;
+/* Montserrat is loaded in Extra Bold only, to match the logo. */
+.font-display {
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {

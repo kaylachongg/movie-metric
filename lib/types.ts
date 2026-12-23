@@ -3,6 +3,9 @@ export type ScoreSource = "imdb" | "rottenTomatoes" | "metacritic";
 /** null means the source has no score for this movie. */
 export type Scores = Record<ScoreSource, number | null>;
 
+/** The score to beat in a comparison, for the average and for each source. */
+export type BestScores = Scores & { average: number | null };
+
 export type SearchResult = {
   id: string;
   title: string;
