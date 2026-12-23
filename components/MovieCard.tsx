@@ -1,12 +1,14 @@
-import { SCORE_SOURCES } from "@/lib/scores";
-import type { Pick, Scores } from "@/lib/types";
+import { averageScore, SCORE_SOURCES } from "@/lib/scores";
+import type { BestScores, Pick } from "@/lib/types";
+import { AverageScore } from "./AverageScore";
 import { Poster } from "./Poster";
 import { ScoreRow } from "./ScoreRow";
 
-type Props = { pick: Pick; best: Scores; onRemove: () => void };
+type Props = { pick: Pick; best: BestScores; onRemove: () => void };
 
 export function MovieCard({ pick, best, onRemove }: Props) {
   const { preview, movie } = pick;
+  const average = movie ? averageScore(movie.scores) : null;
 
   // The three rows are shared with the other cards (subgrid), so scores line up
   // even when one title wraps onto more lines than the rest.
@@ -48,9 +50,15 @@ export function MovieCard({ pick, best, onRemove }: Props) {
 
       {movie ? (
         <dl>
+          <AverageScore
+            average={average}
+            scores={movie.scores}
+            isBest={average !== null && average === best.average}
+          />
           {SCORE_SOURCES.map(({ key, ...source }) => (
             <ScoreRow
               key={key}
+              source={key}
               {...source}
               score={movie.scores[key]}
               isBest={best[key] !== null && movie.scores[key] === best[key]}
@@ -58,7 +66,7 @@ export function MovieCard({ pick, best, onRemove }: Props) {
           ))}
         </dl>
       ) : (
-        <p className="border-t border-line py-2.5 text-sm text-muted">
+        <p className="py-2.5 text-sm text-muted">
           Loading scores…
         </p>
       )}

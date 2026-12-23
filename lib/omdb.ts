@@ -36,7 +36,10 @@ class NoMatchError extends OmdbError {
   }
 }
 
-async function callOmdb<T>(params: Record<string, string>): Promise<T> {
+async function callOmdb<T>(
+  params: Record<string, string>,
+  cache?: { revalidate: number },
+): Promise<T> {
   const apiKey = process.env.OMDB_API_KEY?.trim();
   if (!apiKey) {
     throw new OmdbError(
@@ -50,6 +53,7 @@ async function callOmdb<T>(params: Record<string, string>): Promise<T> {
     const query = new URLSearchParams({ apikey: apiKey, ...params });
     const response = await fetch(`${OMDB_URL}?${query}`, {
       signal: AbortSignal.timeout(8000),
+      next: cache,
     });
     // OMDb explains key and limit problems in the body of a 401.
     data = await response.json();
@@ -121,7 +125,7 @@ export async function searchMovies(query: string): Promise<SearchResult[]> {
 }
 
 export async function getMovie(id: string): Promise<Movie> {
-  const data = await callOmdb<OmdbMovie>({ i: id });
+  const data = await callOmdb<OmdbMovie>({ i: id }, { revalidate: ONE_DAY });
   const rating = (source: string) =>
     data.Ratings?.find((item) => item.Source === source)?.Value;
 
@@ -136,10 +140,10 @@ export async function getMovie(id: string): Promise<Movie> {
   };
 }
 
-/** Lets Vercel reuse an answer for a day, which saves OMDb lookups. */
-export function okResponse(body: object): Response {
+/** Lets Vercel reuse an answer, for a day by default, to save OMDb lookups. */
+export function okResponse(body: object, seconds = ONE_DAY): Response {
   return Response.json(body, {
-    headers: { "Cache-Control": `public, s-maxage=${ONE_DAY}` },
+    headers: { "Cache-Control": `public, s-maxage=${seconds}` },
   });
 }
 
