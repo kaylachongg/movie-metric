@@ -13,7 +13,7 @@ export function AverageScore({ average, scores, isBest }: Props) {
 
   return (
     <div
-      className={`mb-2 rounded-xl border-2 bg-surface px-3 py-2 ${isBest ? "border-best" : "border-transparent"}`}
+      className={`mb-2 rounded-xl border-2 bg-surface px-2 py-2 sm:px-3 ${isBest ? "border-best" : "border-transparent"}`}
     >
       <dt className="flex min-h-5 items-center justify-between gap-2 text-sm font-medium">
         Average

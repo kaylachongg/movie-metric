@@ -20,43 +20,43 @@ export function MovieCard({ pick, best, onRemove }: Props) {
         <RemoveButton title={preview.title} onRemove={onRemove} />
       </div>
 
-      <div className="pt-3 pb-4">
-        <h2 className="leading-snug font-semibold text-pretty wrap-break-word">
-          {preview.title}{" "}
-          <span className="font-normal text-muted">({preview.year})</span>
-        </h2>
-        {movie && (
-          <p
-            className="mt-2 inline-block rounded border border-line px-1.5 py-0.5 text-xs text-muted"
-            aria-label={`Age rating: ${movie.rated ?? "N/A"}`}
-          >
-            {movie.rated ?? "N/A"}
-          </p>
+      <div className="contrast-block row-span-2 mt-3 grid grid-rows-subgrid rounded-xl bg-page/90 px-2 text-ink sm:px-3">
+        <div className="pt-3 pb-4">
+          <h2 className="leading-snug font-semibold text-pretty wrap-break-word">
+            {preview.title}{" "}
+            <span className="font-normal text-muted">({preview.year})</span>
+          </h2>
+          {movie && (
+            <p
+              className="mt-2 inline-block rounded border border-line px-1.5 py-0.5 text-xs text-muted"
+              aria-label={`Age rating: ${movie.rated ?? "N/A"}`}
+            >
+              {movie.rated ?? "N/A"}
+            </p>
+          )}
+        </div>
+
+        {movie ? (
+          <dl className="pb-1.5">
+            <AverageScore
+              average={average}
+              scores={movie.scores}
+              isBest={average !== null && average === best.average}
+            />
+            {SCORE_SOURCES.map(({ key, ...source }) => (
+              <ScoreRow
+                key={key}
+                source={key}
+                {...source}
+                score={movie.scores[key]}
+                isBest={best[key] !== null && movie.scores[key] === best[key]}
+              />
+            ))}
+          </dl>
+        ) : (
+          <p className="py-2.5 text-sm text-muted">Loading scores…</p>
         )}
       </div>
-
-      {movie ? (
-        <dl>
-          <AverageScore
-            average={average}
-            scores={movie.scores}
-            isBest={average !== null && average === best.average}
-          />
-          {SCORE_SOURCES.map(({ key, ...source }) => (
-            <ScoreRow
-              key={key}
-              source={key}
-              {...source}
-              score={movie.scores[key]}
-              isBest={best[key] !== null && movie.scores[key] === best[key]}
-            />
-          ))}
-        </dl>
-      ) : (
-        <p className="py-2.5 text-sm text-muted">
-          Loading scores…
-        </p>
-      )}
     </article>
   );
 }

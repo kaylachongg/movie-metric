@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "Movie Metric",
   authors: [{ name: "Kayla Chong" }],
   description:
-    "Compare up to 5 movies side by side by their IMDb, Rotten Tomatoes and Metacritic scores.",
+    "Scrolling endlessly for something to watch? Compare up to 5 films side by side by their IMDb, Rotten Tomatoes and Metacritic scores.",
 };
 
 export const viewport: Viewport = {

@@ -250,7 +250,7 @@ export function SceneBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-120 mask-b-from-45% opacity-25 sm:opacity-35 lg:h-140 dark:opacity-35 sm:dark:opacity-45"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-120 mask-b-from-45% opacity-25 sm:opacity-30 lg:h-140 dark:opacity-30 sm:dark:opacity-35"
     >
       <svg
         viewBox="-170 200 3000 1000"

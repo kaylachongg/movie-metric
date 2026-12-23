@@ -30,7 +30,7 @@ export function CompareGrid({
   // Below the lg breakpoint the columns keep a readable width and the row
   // scrolls sideways, so movies always stay side by side.
   return (
-    <ul className="grid snap-x scroll-px-5 auto-cols-[minmax(8.75rem,1fr)] grid-flow-col grid-rows-[auto_auto_auto] gap-x-4 overflow-x-auto px-5 py-1 sm:auto-cols-[minmax(12rem,1fr)] lg:auto-cols-fr lg:gap-x-6 lg:px-8">
+    <ul className="grid snap-x scroll-px-5 auto-cols-[minmax(9.5rem,1fr)] grid-flow-col grid-rows-[auto_auto_auto] gap-x-4 overflow-x-auto px-5 py-1 sm:auto-cols-[minmax(12rem,1fr)] lg:auto-cols-fr lg:gap-x-6 lg:px-8">
       {slots.map((slot, index) => (
         <li
           key={slot?.preview.id ?? `empty-${index}`}

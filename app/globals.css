@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-/* The theme script in app/layout.tsx sets data-theme before the first paint. */
-:root {
+/* The theme script in app/layout.tsx sets data-theme before the first paint. A
+   .contrast-block uses the opposite colours to the page around it. */
+:root,
+[data-theme="dark"] .contrast-block {
   --page: #ffffff;
   --surface: #f3f3f5;
   --raised: #e9e9ed;
@@ -12,7 +14,8 @@
   color-scheme: light;
 }
 
-[data-theme="dark"] {
+[data-theme="dark"],
+:root:not([data-theme="dark"]) .contrast-block {
   --page: #0e0f12;
   --surface: #17181d;
   --raised: #212329;
