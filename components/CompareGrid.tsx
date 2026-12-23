@@ -1,18 +1,28 @@
 import { findBestScores } from "@/lib/scores";
-import type { Slot } from "@/lib/types";
+import type { SearchResult, Slot } from "@/lib/types";
 import { EmptySlot } from "./EmptySlot";
 import { MovieCard } from "./MovieCard";
+import { SuggestedSlot } from "./SuggestedSlot";
 
 type Props = {
   slots: Slot[];
   target: number | null;
+  suggestion: SearchResult | null;
   onAdd: (index: number) => void;
+  onAddSuggestion: () => void;
   onRemove: (index: number) => void;
 };
 
 export const slotId = (index: number) => `slot-${index}`;
 
-export function CompareGrid({ slots, target, onAdd, onRemove }: Props) {
+export function CompareGrid({
+  slots,
+  target,
+  suggestion,
+  onAdd,
+  onAddSuggestion,
+  onRemove,
+}: Props) {
   const best = findBestScores(
     slots.flatMap((slot) => (slot?.movie ? [slot.movie] : [])),
   );
@@ -33,6 +43,8 @@ export function CompareGrid({ slots, target, onAdd, onRemove }: Props) {
               best={best}
               onRemove={() => onRemove(index)}
             />
+          ) : suggestion && index === slots.indexOf(null) ? (
+            <SuggestedSlot movie={suggestion} onAdd={onAddSuggestion} />
           ) : (
             <EmptySlot
               isTarget={index === target}

@@ -1,23 +1,22 @@
+import type { ReactNode } from "react";
 import type { FeaturedSet } from "@/lib/featured";
 import type { Movie } from "@/lib/types";
-import { EmptySlot } from "./EmptySlot";
 import { FeaturedSets } from "./FeaturedSets";
 import { HeroArt } from "./HeroArt";
 import { HowItWorks } from "./HowItWorks";
 
 type Props = {
-  slotCount: number;
-  target: number | null;
+  /** The line-up being built, shown under the introduction. */
+  children: ReactNode;
   featuredMovies: Map<string, Movie>;
-  onAdd: (index: number) => void;
+  onStart: () => void;
   onOpenSet: (set: FeaturedSet) => void;
 };
 
 export function Landing({
-  slotCount,
-  target,
+  children,
   featuredMovies,
-  onAdd,
+  onStart,
   onOpenSet,
 }: Props) {
   return (
@@ -34,7 +33,7 @@ export function Landing({
           <div className="mt-7 flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => onAdd(0)}
+              onClick={onStart}
               className="h-12 cursor-pointer rounded-full bg-ink px-6 font-semibold text-page hover:opacity-85"
             >
               Start comparing
@@ -50,25 +49,7 @@ export function Landing({
         <HeroArt />
       </section>
 
-      <section className="mx-auto max-w-3xl px-5 pt-20 text-center">
-        <h2 className="font-display text-2xl tracking-tight sm:text-3xl">
-          Build your own comparison
-        </h2>
-        <p className="mt-2 text-muted">
-          Tap a slot, then search for any movie by its title.
-        </p>
-        <ul className="mt-7 grid grid-cols-5 gap-2 sm:gap-5">
-          {Array.from({ length: slotCount }, (_, index) => (
-            <li key={index}>
-              <EmptySlot
-                isTarget={index === target}
-                onAdd={() => onAdd(index)}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
-
+      {children}
       <FeaturedSets movies={featuredMovies} onOpen={onOpenSet} />
       <HowItWorks />
     </>

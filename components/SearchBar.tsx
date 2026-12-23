@@ -67,6 +67,8 @@ export function SearchBar({ inputRef, addedIds, isFull, onPick }: Props) {
   function pick(result: SearchResult | undefined) {
     if (!result || isFull || addedIds.includes(result.id)) return;
     changeQuery("");
+    // On a phone, closing the keyboard shows the poster landing in its slot.
+    if (matchMedia("(pointer: coarse)").matches) inputRef.current?.blur();
     onPick(result);
   }
 

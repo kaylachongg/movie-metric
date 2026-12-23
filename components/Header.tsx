@@ -32,7 +32,7 @@ export function Header({ onHome }: Props) {
           <span className="block font-display text-xl leading-tight tracking-tight">
             Movie Metric
           </span>
-          <span className="block text-sm text-muted">by Kayla Chong</span>
+          <span className="block text-sm text-ink/75">by Kayla Chong</span>
         </span>
       </button>
 
@@ -40,7 +40,7 @@ export function Header({ onHome }: Props) {
         type="button"
         onClick={toggleTheme}
         aria-label="Switch between day and night"
-        className="flex h-11 cursor-pointer items-center gap-2 rounded-full border border-line px-3.5 text-sm font-medium hover:border-muted"
+        className="flex h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-page/70 px-3.5 text-sm font-medium hover:border-muted"
       >
         <svg viewBox="0 0 20 20" className="size-5" aria-hidden="true">
           <path

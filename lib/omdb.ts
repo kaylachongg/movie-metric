@@ -1,4 +1,5 @@
 import { parseScore } from "./scores";
+import { normalizeTitle } from "./series";
 import type { Movie, SearchResult } from "./types";
 
 // Only the API routes import this file, so the key never reaches the browser.
@@ -38,7 +39,7 @@ class NoMatchError extends OmdbError {
 
 async function callOmdb<T>(
   params: Record<string, string>,
-  cache?: { revalidate: number },
+  cache: { revalidate: number },
 ): Promise<T> {
   const apiKey = process.env.OMDB_API_KEY?.trim();
   if (!apiKey) {
@@ -99,24 +100,102 @@ function toSearchResult(item: OmdbTitle): SearchResult {
   };
 }
 
-export async function searchMovies(query: string): Promise<SearchResult[]> {
+async function listMovies(query: string): Promise<SearchResult[]> {
+  const data = await callOmdb<{ Search: OmdbTitle[] }>(
+    { s: query, type: "movie" },
+    { revalidate: ONE_DAY },
+  );
+  // OMDb sometimes lists the same movie twice.
+  const byId = new Map(data.Search.map((item) => [item.imdbID, item]));
+  return [...byId.values()].map(toSearchResult);
+}
+
+/** One OMDb search. No match is an empty list, not an error. */
+export async function findByTitle(query: string): Promise<SearchResult[]> {
   try {
-    const data = await callOmdb<{ Search: OmdbTitle[] }>({
-      s: query,
-      type: "movie",
-    });
-    // OMDb sometimes lists the same movie twice.
-    const byId = new Map(data.Search.map((item) => [item.imdbID, item]));
-    return [...byId.values()].map(toSearchResult);
+    return await listMovies(query);
+  } catch (error) {
+    if (error instanceof NoMatchError) return [];
+    throw error;
+  }
+}
+
+/** With this many posters, a search has clearly found what it was after. */
+const ENOUGH_POSTERS = 5;
+
+function isGoodEnough(query: string, results: SearchResult[]): boolean {
+  const withPoster = results.filter(({ poster }) => poster !== null);
+  return (
+    withPoster.length >= ENOUGH_POSTERS ||
+    withPoster.some(
+      ({ title }) => normalizeTitle(title) === normalizeTitle(query),
+    )
+  );
+}
+
+/**
+ * OMDb matches whole words, so "planet of the ape" misses every "Apes" movie.
+ * This treats the last word as unfinished.
+ */
+async function findUnfinished(query: string): Promise<SearchResult[]> {
+  // OMDb accepts a * for "any ending", but doesn't document it.
+  const wildcard = await findByTitle(`${query}*`);
+  if (wildcard.some(({ poster }) => poster !== null)) return wildcard;
+
+  // Otherwise search without the last word and match its start here.
+  const words = normalizeTitle(query).split(" ");
+  const lastWord = words.pop();
+  if (!lastWord || words.length === 0) return wildcard;
+  const shorter = await findByTitle(query.replace(/\s+\S+$/, ""));
+  return shorter.filter(({ title }) =>
+    normalizeTitle(title)
+      .split(" ")
+      .some((word) => word.startsWith(lastWord)),
+  );
+}
+
+const postersFirst = (results: SearchResult[]) => [
+  ...results.filter(({ poster }) => poster !== null),
+  ...results.filter(({ poster }) => poster === null),
+];
+
+/** Uses one OMDb lookup, or up to three when the first finds little. */
+export async function searchMovies(query: string): Promise<SearchResult[]> {
+  let results: SearchResult[] = [];
+  try {
+    results = await listMovies(query);
   } catch (error) {
     if (!(error instanceof NoMatchError)) throw error;
-    if (!error.tooManyResults) return [];
+    if (error.tooManyResults) return findExact(query);
   }
 
-  // OMDb refuses to search very short titles such as "Up" or "It", but it can
-  // still look one up by its exact name.
+  if (!isGoodEnough(query, results)) {
+    try {
+      const byId = new Map(
+        [...results, ...(await findUnfinished(query))].map((movie) => [
+          movie.id,
+          movie,
+        ]),
+      );
+      results = [...byId.values()];
+    } catch (error) {
+      // The extra lookups are a bonus, so keep whatever was already found.
+      if (results.length === 0) throw error;
+    }
+  }
+  return postersFirst(results);
+}
+
+/**
+ * OMDb refuses to search very short titles such as "Up" or "It", but it can
+ * still look one up by its exact name.
+ */
+async function findExact(title: string): Promise<SearchResult[]> {
   try {
-    const movie = await callOmdb<OmdbTitle>({ t: query, type: "movie" });
+    const movie = await callOmdb<OmdbTitle>(
+      { t: title, type: "movie" },
+      { revalidate: ONE_DAY },
+    );
     return [toSearchResult(movie)];
   } catch (error) {
     if (error instanceof NoMatchError) return [];

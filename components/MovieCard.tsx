@@ -2,6 +2,7 @@ import { averageScore, SCORE_SOURCES } from "@/lib/scores";
 import type { BestScores, Pick } from "@/lib/types";
 import { AverageScore } from "./AverageScore";
 import { Poster } from "./Poster";
+import { RemoveButton } from "./RemoveButton";
 import { ScoreRow } from "./ScoreRow";
 
 type Props = { pick: Pick; best: BestScores; onRemove: () => void };
@@ -16,21 +17,7 @@ export function MovieCard({ pick, best, onRemove }: Props) {
     <article className="row-span-3 grid grid-rows-subgrid" aria-busy={!movie}>
       <div className="relative aspect-2/3 overflow-hidden rounded-xl bg-surface">
         <Poster src={preview.poster} title={preview.title} sizes="240px" />
-        <button
-          type="button"
-          onClick={onRemove}
-          aria-label={`Remove ${preview.title}`}
-          className="absolute top-2 right-2 grid size-10 cursor-pointer place-items-center rounded-full bg-page/85 text-ink hover:bg-page"
-        >
-          <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true">
-            <path
-              d="M3.5 3.5l9 9m0-9l-9 9"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-            />
-          </svg>
-        </button>
+        <RemoveButton title={preview.title} onRemove={onRemove} />
       </div>
 
       <div className="pt-3 pb-4">
