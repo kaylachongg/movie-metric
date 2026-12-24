@@ -24,7 +24,7 @@ export function ScoreRow({
       <dt className="text-[.6875rem] whitespace-nowrap text-muted sm:text-xs">
         {label}
       </dt>
-      <dd className="flex flex-wrap items-center gap-x-1 sm:gap-x-2">
+      <dd className="flex items-center gap-x-1 sm:gap-x-2">
         <ScoreIcon source={source} className="size-4 sm:size-6" />
         {score === null ? (
           <span className="text-lg leading-8 text-muted sm:text-2xl">N/A</span>
@@ -33,7 +33,7 @@ export function ScoreRow({
             className={`text-lg leading-8 font-semibold tabular-nums sm:text-2xl ${isBest ? "text-best-ink" : ""}`}
           >
             {score.toFixed(decimals)}
-            <span className="ml-px text-[.625rem] sm:ml-0.5 sm:text-sm font-normal text-muted">
+            <span className="ml-px text-[.625rem] max-[359px]:hidden sm:ml-0.5 sm:text-sm font-normal text-muted">
               {suffix}
             </span>
           </span>

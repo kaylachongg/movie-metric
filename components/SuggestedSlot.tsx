@@ -10,7 +10,7 @@ export function SuggestedSlot({ movie, onAdd }: Props) {
       type="button"
       onClick={onAdd}
       aria-label={`Add ${movie.title} (${movie.year}), suggested`}
-      className="group row-span-3 block w-full cursor-pointer self-start text-left"
+      className="group block w-full cursor-pointer self-start text-left"
     >
       <span className="relative grid aspect-2/3 place-items-center overflow-hidden rounded-xl bg-page">
         <span className="absolute inset-0 opacity-40 transition-opacity group-hover:opacity-70">
