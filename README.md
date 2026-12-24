@@ -62,7 +62,7 @@ Open [localhost:3000](http://localhost:3000) in your browser.
 | `app/` | The page, its colours, and the API routes that talk to OMDb |
 | `components/` | The parts you see: front page, artwork, grid, movie card, search bar |
 | `lib/` | OMDb calls, score logic, series suggestions, featured comparisons, day and night |
-| `public/` | The black and white logos |
+| `public/` | The black and white logos, and the film reel in the footer |
 
 ## Change the featured comparisons
 

@@ -28,13 +28,14 @@ export function Landing({
               Which{" "}
               <span className="bg-linear-to-r from-[#e0452f] to-[#a62a5c] bg-clip-text text-transparent dark:from-[#ff7a5c] dark:to-[#ffc08f]">
                 movie
-              </span>{" "}
-              <Emoji className="-rotate-10">🎬</Emoji>
+              </span>
             </span>{" "}
-            <span className="block">comes out</span>{" "}
             <span className="block whitespace-nowrap">
-              on top? <Emoji className="rotate-10">🍿</Emoji>
-            </span>
+              comes out{" "}
+              <Emoji className="translate-y-[-.08em] -rotate-14">🎬</Emoji>
+              <Emoji className="translate-y-[.5em] rotate-18 max-sm:-translate-x-[2.4em] max-sm:translate-y-[1.15em]">🍿</Emoji>
+            </span>{" "}
+            <span className="block">on top?</span>
           </h1>
           <p className="mt-10 max-w-md sm:mt-5 text-lg text-pretty text-muted">
             Compare up to five movies side by side, with IMDb, Rotten Tomatoes
@@ -61,7 +62,7 @@ export function Landing({
         </div>
         {/* On phones it tucks in beside the last two lines of the headline, which
             keeps the search bar on the first screen. */}
-        <div className="max-sm:absolute max-sm:top-14 max-sm:right-5 max-sm:w-[min(8rem,calc(100vw-15rem))]">
+        <div className="max-sm:absolute max-sm:top-14 max-sm:right-5 max-sm:w-[min(8rem,calc(100vw-16rem))]">
           <HeroArt />
         </div>
       </section>
@@ -73,7 +74,11 @@ export function Landing({
   );
 }
 
-/** Sits in the line of text, so it can never cover a letter. */
+/**
+ * Sits at the end of a line of text, so it can't cover that line's letters. The
+ * popcorn hangs down beside the last line, which is shorter, and further left on
+ * phones to stay clear of the projector.
+ */
 function Emoji({
   className,
   children,
@@ -84,7 +89,7 @@ function Emoji({
   return (
     <span
       aria-hidden="true"
-      className={`ml-[.1em] inline-block text-[.72em] ${className}`}
+      className={`ml-[.06em] inline-block text-[.76em] ${className}`}
     >
       {children}
     </span>
