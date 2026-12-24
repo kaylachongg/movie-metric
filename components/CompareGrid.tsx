@@ -27,15 +27,15 @@ export function CompareGrid({
     slots.flatMap((slot) => (slot?.movie ? [slot.movie] : [])),
   );
 
-  // Below the lg breakpoint the columns keep a readable width and the row
-  // scrolls sideways, so movies always stay side by side.
+  // Phones show three movies, then two below. From the sm breakpoint they share
+  // one row, which scrolls sideways until lg so the columns stay readable.
   return (
-    <ul className="grid snap-x scroll-px-5 auto-cols-[minmax(9.5rem,1fr)] grid-flow-col grid-rows-[auto_auto_auto] gap-x-4 overflow-x-auto px-5 py-1 sm:auto-cols-[minmax(12rem,1fr)] lg:auto-cols-fr lg:gap-x-6 lg:px-8">
+    <ul className="grid grid-cols-3 gap-x-1 px-2 py-1 min-[380px]:gap-x-1.5 min-[380px]:px-3 sm:snap-x sm:scroll-px-5 sm:auto-cols-[minmax(12rem,1fr)] sm:grid-flow-col sm:grid-cols-none sm:grid-rows-[auto_auto_auto] sm:gap-x-4 sm:overflow-x-auto sm:px-5 lg:auto-cols-fr lg:gap-x-6 lg:px-8">
       {slots.map((slot, index) => (
         <li
           key={slot?.preview.id ?? `empty-${index}`}
           id={slotId(index)}
-          className="row-span-3 grid min-w-0 snap-start grid-rows-subgrid"
+          className="row-span-3 grid min-w-0 snap-start grid-rows-subgrid max-sm:nth-[n+4]:mt-5"
         >
           {slot ? (
             <MovieCard
@@ -46,10 +46,7 @@ export function CompareGrid({
           ) : suggestion && index === slots.indexOf(null) ? (
             <SuggestedSlot movie={suggestion} onAdd={onAddSuggestion} />
           ) : (
-            <EmptySlot
-              isTarget={index === target}
-              onAdd={() => onAdd(index)}
-            />
+            <EmptySlot isTarget={index === target} onAdd={() => onAdd(index)} />
           )}
         </li>
       ))}

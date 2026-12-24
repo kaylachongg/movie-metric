@@ -142,6 +142,15 @@ export function CompareApp() {
     }
   }
 
+  const searchBar = (
+    <SearchBar
+      inputRef={searchInput}
+      addedIds={addedIds}
+      isFull={!slots.includes(null)}
+      onPick={addMovie}
+    />
+  );
+
   return (
     <div className="relative isolate">
       {isComparing && <SceneBackdrop />}
@@ -149,7 +158,7 @@ export function CompareApp() {
       <main>
         {isComparing ? (
           <div className="mx-auto max-w-6xl pt-2">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 pb-4 lg:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-3 pb-4 sm:px-5 lg:px-8">
               <h1 className="font-display text-2xl tracking-tight sm:text-3xl">
                 Your comparison
               </h1>
@@ -163,6 +172,7 @@ export function CompareApp() {
               <p role="alert" className="w-full empty:hidden">
                 {error}
               </p>
+              <div className="w-full sm:contents">{searchBar}</div>
             </div>
             <CompareGrid
               slots={slots}
@@ -188,19 +198,15 @@ export function CompareApp() {
               onAddSuggestion={addSuggestion}
               onRemove={removeMovie}
               onCompare={showComparison}
-            />
+            >
+              {searchBar}
+            </LineUp>
           </Landing>
         )}
       </main>
       <Footer />
-      {/* Room for the search bar, which floats over the end of the page. */}
-      <div className="h-32" />
-      <SearchBar
-        inputRef={searchInput}
-        addedIds={addedIds}
-        isFull={!slots.includes(null)}
-        onPick={addMovie}
-      />
+      {/* Room for the search bar, which floats over the page on wider screens. */}
+      <div className="h-12 sm:h-32" />
     </div>
   );
 }

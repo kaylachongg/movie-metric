@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { SearchResult, Slot } from "@/lib/types";
 import { EmptySlot } from "./EmptySlot";
 import { Poster } from "./Poster";
@@ -5,6 +6,8 @@ import { RemoveButton } from "./RemoveButton";
 import { SuggestedSlot } from "./SuggestedSlot";
 
 type Props = {
+  /** The search bar. */
+  children: ReactNode;
   slots: Slot[];
   target: number | null;
   suggestion: SearchResult | null;
@@ -19,6 +22,7 @@ export const LINE_UP_ID = "line-up";
 
 /** Where posters collect on the landing page before the scores are shown. */
 export function LineUp({
+  children,
   slots,
   target,
   suggestion,
@@ -34,7 +38,7 @@ export function LineUp({
   return (
     <section
       id={LINE_UP_ID}
-      className="mx-auto max-w-3xl scroll-mt-6 px-5 pt-20 text-center"
+      className="mx-auto flex max-w-3xl scroll-mt-4 flex-col px-5 pt-8 text-center sm:scroll-mt-6 sm:pt-20"
     >
       <h2 className="font-display text-2xl tracking-tight sm:text-3xl">
         Build your own comparison
@@ -50,7 +54,8 @@ export function LineUp({
       <p role="alert" className="mt-2 empty:hidden">
         {error}
       </p>
-      <ul className="mt-7 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-5 sm:gap-5">
+      {children}
+      <ul className="mt-5 grid max-sm:order-1 grid-cols-3 gap-x-3 gap-y-5 sm:mt-7 sm:grid-cols-5 sm:gap-5">
         {slots.map((slot, index) => (
           <li key={slot?.preview.id ?? `empty-${index}`}>
             {slot ? (
@@ -86,7 +91,8 @@ export function LineUp({
         <button
           type="button"
           onClick={onCompare}
-          className="mt-8 h-12 cursor-pointer rounded-full bg-ink px-8 font-semibold text-page hover:opacity-85"
+          // Above the slots on a phone, where they fill the rest of the screen.
+          className="mt-4 h-12 cursor-pointer self-center rounded-full bg-ink px-8 font-semibold text-page hover:opacity-85 sm:mt-8"
         >
           Compare {count} movies
         </button>

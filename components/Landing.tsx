@@ -21,48 +21,49 @@ export function Landing({
 }: Props) {
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-x-10 gap-y-8 px-5 pt-4 md:grid-cols-[1fr_1.1fr] lg:px-8">
+      <section className="relative mx-auto grid max-w-6xl items-center gap-x-10 gap-y-8 px-5 pt-4 md:grid-cols-[1fr_1.1fr] lg:px-8">
         <div>
           <h1 className="font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl md:text-4xl lg:text-6xl">
             <span className="block whitespace-nowrap">
-              Find the <Emojis list={["🎬", "🎥", "🎞️"]} />
-            </span>{" "}
-            <span className="block whitespace-nowrap">
-              best{" "}
+              Which{" "}
               <span className="bg-linear-to-r from-[#e0452f] to-[#a62a5c] bg-clip-text text-transparent dark:from-[#ff7a5c] dark:to-[#ffc08f]">
                 movie
               </span>{" "}
-              <Emojis list={["🍿", "📽️"]} />
+              <Emoji className="-rotate-10">🎬</Emoji>
             </span>{" "}
-            <span className="block">of the bunch</span>
+            <span className="block">comes out</span>{" "}
+            <span className="block whitespace-nowrap">
+              on top? <Emoji className="rotate-10">🍿</Emoji>
+            </span>
           </h1>
-          <p className="mt-6 text-xl font-semibold text-pretty">
-            Scrolling endlessly for something to watch?
+          <p className="mt-10 max-w-md sm:mt-5 text-lg text-pretty text-muted">
+            Compare up to five movies side by side, with IMDb, Rotten Tomatoes
+            and Metacritic scores all in one place.
           </p>
-          <p className="mt-2 max-w-md text-lg text-pretty text-muted">
-            Compare up to 5 films before you waste movie night. IMDb, Rotten
-            Tomatoes and Metacritic, side by side.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap sm:mt-7 gap-3">
             <button
               type="button"
               onClick={onStart}
-              className="h-12 cursor-pointer rounded-full bg-ink px-6 font-semibold text-page hover:opacity-85"
+              className="h-12 cursor-pointer rounded-full bg-ink px-5 font-semibold sm:px-6 text-page hover:opacity-85"
             >
               Start comparing
             </button>
             <a
               href="#featured"
-              className="flex h-12 items-center rounded-full border border-line px-6 font-semibold hover:border-muted"
+              className="flex h-12 items-center rounded-full border border-line px-5 font-semibold sm:px-6 hover:border-muted"
             >
               Get inspired
             </a>
           </div>
-          <p className="mt-5 font-medium text-pretty">
+          <p className="mt-5 hidden font-medium text-pretty sm:block">
             No sign-up. No clutter. Just the scores.
           </p>
         </div>
-        <HeroArt />
+        {/* On phones it tucks in beside the last two lines of the headline, which
+            keeps the search bar on the first screen. */}
+        <div className="max-sm:absolute max-sm:top-14 max-sm:right-5 max-sm:w-[min(8rem,calc(100vw-15rem))]">
+          <HeroArt />
+        </div>
       </section>
 
       {children}
@@ -72,18 +73,20 @@ export function Landing({
   );
 }
 
-/** They sit in the line of text, so they can never cover a letter. */
-function Emojis({ list }: { list: string[] }) {
+/** Sits in the line of text, so it can never cover a letter. */
+function Emoji({
+  className,
+  children,
+}: {
+  className: string;
+  children: string;
+}) {
   return (
-    <span aria-hidden="true" className="ml-[.1em] text-[.68em]">
-      {list.map((emoji, index) => (
-        <span
-          key={emoji}
-          className={`mr-[.18em] inline-block ${index % 2 ? "translate-y-[-.12em] rotate-10" : "-rotate-10"}`}
-        >
-          {emoji}
-        </span>
-      ))}
+    <span
+      aria-hidden="true"
+      className={`ml-[.1em] inline-block text-[.72em] ${className}`}
+    >
+      {children}
     </span>
   );
 }

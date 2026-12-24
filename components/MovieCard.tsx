@@ -20,9 +20,9 @@ export function MovieCard({ pick, best, onRemove }: Props) {
         <RemoveButton title={preview.title} onRemove={onRemove} />
       </div>
 
-      <div className="contrast-block row-span-2 mt-3 grid grid-rows-subgrid rounded-xl bg-page/90 px-2 text-ink sm:px-3">
+      <div className="contrast-block row-span-2 mt-3 grid grid-rows-subgrid rounded-xl bg-page/93 px-1 text-ink min-[380px]:px-1.5 sm:px-3">
         <div className="pt-3 pb-4">
-          <h2 className="leading-snug font-semibold text-pretty wrap-break-word">
+          <h2 className="text-sm leading-snug font-semibold sm:text-base text-pretty wrap-break-word">
             {preview.title}{" "}
             <span className="font-normal text-muted">({preview.year})</span>
           </h2>

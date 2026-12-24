@@ -24,6 +24,7 @@ export function SearchBar({ inputRef, addedIds, isFull, onPick }: Props) {
   const [search, setSearch] = useState<SearchState>({ status: "idle" });
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const wrapper = useRef<HTMLDivElement>(null);
   const pending = useRef<AbortController | null>(null);
 
   const results = search.status === "done" ? search.results : [];
@@ -72,6 +73,14 @@ export function SearchBar({ inputRef, addedIds, isFull, onPick }: Props) {
     onPick(result);
   }
 
+  function handleFocus() {
+    setIsOpen(true);
+    // On a phone the results open downwards, so leave room above the keyboard.
+    if (matchMedia("(max-width: 639px)").matches) {
+      wrapper.current?.scrollIntoView();
+    }
+  }
+
   function handleKeyDown(event: KeyboardEvent) {
     if (event.key === "Escape") {
       setIsOpen(false);
@@ -93,10 +102,15 @@ export function SearchBar({ inputRef, addedIds, isFull, onPick }: Props) {
   }
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-10 bg-linear-to-t from-page from-70% px-5 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
+    // Part of the page on phones, where a bar fixed to the bottom can hide behind
+    // the browser's own buttons or cover the slots. It floats on wider screens.
+    <div
+      ref={wrapper}
+      className="relative z-10 mt-4 scroll-mt-4 text-left sm:fixed sm:inset-x-0 sm:bottom-0 sm:mt-0 sm:bg-linear-to-t sm:from-page sm:from-70% sm:px-5 sm:pt-6 sm:pb-[max(1rem,env(safe-area-inset-bottom))]"
+    >
       <div className="relative mx-auto max-w-xl">
         {showPanel && (
-          <div className="absolute inset-x-0 bottom-full mb-2 max-h-[min(24rem,38dvh)] overflow-y-auto rounded-xl border border-line bg-surface p-1.5 shadow-lg shadow-black/20">
+          <div className="absolute inset-x-0 top-full mt-2 max-h-[min(24rem,38dvh)] overflow-y-auto rounded-xl border border-line bg-surface p-1.5 shadow-lg shadow-black/20 sm:top-auto sm:bottom-full sm:mt-0 sm:mb-2">
             {showResults ? (
               <>
                 {isFull && (
@@ -168,7 +182,7 @@ export function SearchBar({ inputRef, addedIds, isFull, onPick }: Props) {
           placeholder="Search for a movie to add"
           value={query}
           onChange={(event) => changeQuery(event.target.value)}
-          onFocus={() => setIsOpen(true)}
+          onFocus={handleFocus}
           onBlur={() => setIsOpen(false)}
           onKeyDown={handleKeyDown}
           className="h-13 w-full rounded-full border border-line bg-raised px-6 text-base text-ink placeholder:text-muted"
