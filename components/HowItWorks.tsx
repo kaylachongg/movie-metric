@@ -4,11 +4,11 @@ import type { ScoreSource } from "@/lib/types";
 const STEPS = [
   {
     title: "Search",
-    text: "Type a title in the bar at the bottom of the screen.",
+    text: "Type any movie title in the search bar.",
   },
   {
     title: "Line them up",
-    text: "Add 2 to 5 movies. Remove one at any time to swap it.",
+    text: "Add 2 to 5 movies, then press Compare. Swap any of them later.",
   },
   {
     title: "Spot the winner",

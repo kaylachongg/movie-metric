@@ -1,76 +1,97 @@
+import type { ReactNode } from "react";
 import type { FeaturedSet } from "@/lib/featured";
 import type { Movie } from "@/lib/types";
-import { EmptySlot } from "./EmptySlot";
 import { FeaturedSets } from "./FeaturedSets";
 import { HeroArt } from "./HeroArt";
 import { HowItWorks } from "./HowItWorks";
 
 type Props = {
-  slotCount: number;
-  target: number | null;
+  /** The line-up being built, shown under the introduction. */
+  children: ReactNode;
   featuredMovies: Map<string, Movie>;
-  onAdd: (index: number) => void;
+  onStart: () => void;
   onOpenSet: (set: FeaturedSet) => void;
 };
 
 export function Landing({
-  slotCount,
-  target,
+  children,
   featuredMovies,
-  onAdd,
+  onStart,
   onOpenSet,
 }: Props) {
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-x-10 gap-y-8 px-5 pt-4 md:grid-cols-[1fr_1.1fr] lg:px-8">
+      <section className="relative mx-auto grid max-w-6xl items-center gap-x-10 gap-y-8 px-5 pt-4 md:grid-cols-[1fr_1.1fr] lg:px-8">
         <div>
-          <h1 className="font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            Find the best movie of the bunch
+          <h1 className="font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl md:text-4xl lg:text-6xl">
+            <span className="block whitespace-nowrap">
+              Which{" "}
+              <span className="bg-linear-to-r from-[#e0452f] to-[#a62a5c] bg-clip-text text-transparent dark:from-[#ff7a5c] dark:to-[#ffc08f]">
+                movie
+              </span>
+            </span>{" "}
+            <span className="block whitespace-nowrap">
+              comes out{" "}
+              <Emoji className="translate-y-[-.08em] -rotate-14">🎬</Emoji>
+              <Emoji className="translate-y-[.5em] rotate-18 max-sm:-translate-x-[2.4em] max-sm:translate-y-[1.15em]">🍿</Emoji>
+            </span>{" "}
+            <span className="block">on top?</span>
           </h1>
-          <p className="mt-5 max-w-md text-lg text-pretty text-muted">
-            Put up to 5 movies side by side and compare their IMDb, Rotten
-            Tomatoes and Metacritic scores at a glance.
+          <p className="mt-10 max-w-md sm:mt-5 text-lg text-pretty text-muted">
+            Compare up to five movies side by side, with IMDb, Rotten Tomatoes
+            and Metacritic scores all in one place.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap sm:mt-7 gap-3">
             <button
               type="button"
-              onClick={() => onAdd(0)}
-              className="h-12 cursor-pointer rounded-full bg-ink px-6 font-semibold text-page hover:opacity-85"
+              onClick={onStart}
+              className="h-12 cursor-pointer rounded-full bg-ink px-5 font-semibold sm:px-6 text-page hover:opacity-85"
             >
               Start comparing
             </button>
             <a
               href="#featured"
-              className="flex h-12 items-center rounded-full border border-line px-6 font-semibold hover:border-muted"
+              className="flex h-12 items-center rounded-full border border-line px-5 font-semibold sm:px-6 hover:border-muted"
             >
               Get inspired
             </a>
           </div>
+          <p className="mt-5 hidden font-medium text-pretty sm:block">
+            No sign-up. No clutter. Just the scores.
+          </p>
         </div>
-        <HeroArt />
+        {/* On phones it tucks in beside the last two lines of the headline, which
+            keeps the search bar on the first screen. */}
+        <div className="max-sm:absolute max-sm:top-14 max-sm:right-5 max-sm:w-[min(8rem,calc(100vw-16rem))]">
+          <HeroArt />
+        </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-5 pt-20 text-center">
-        <h2 className="font-display text-2xl tracking-tight sm:text-3xl">
-          Build your own comparison
-        </h2>
-        <p className="mt-2 text-muted">
-          Tap a slot, then search for any movie by its title.
-        </p>
-        <ul className="mt-7 grid grid-cols-5 gap-2 sm:gap-5">
-          {Array.from({ length: slotCount }, (_, index) => (
-            <li key={index}>
-              <EmptySlot
-                isTarget={index === target}
-                onAdd={() => onAdd(index)}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
-
+      {children}
       <FeaturedSets movies={featuredMovies} onOpen={onOpenSet} />
       <HowItWorks />
     </>
+  );
+}
+
+/**
+ * Sits at the end of a line of text, so it can't cover that line's letters. The
+ * popcorn hangs down beside the last line, which is shorter, and further left on
+ * phones to stay clear of the projector.
+ */
+function Emoji({
+  className,
+  children,
+}: {
+  className: string;
+  children: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`ml-[.06em] inline-block text-[.76em] ${className}`}
+    >
+      {children}
+    </span>
   );
 }
