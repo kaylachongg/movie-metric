@@ -171,8 +171,9 @@ export async function searchMovies(query: string): Promise<SearchResult[]> {
 
   if (!isGoodEnough(query, results)) {
     try {
+      // The first search only found odd matches, so they go last.
       const byId = new Map(
-        [...results, ...(await findUnfinished(query))].map((movie) => [
+        [...(await findUnfinished(query)), ...results].map((movie) => [
           movie.id,
           movie,
         ]),
