@@ -32,8 +32,8 @@ export function Landing({
             </span>{" "}
             <span className="block whitespace-nowrap">
               comes out{" "}
-              <Emoji className="translate-y-[-.08em] -rotate-14">🍿</Emoji>
-              <Emoji className="translate-y-[.5em] rotate-18 max-sm:-translate-x-[2.4em] max-sm:translate-y-[1.15em]">🎬</Emoji>
+              <Emoji className="translate-y-[.5em] -rotate-14 max-sm:-translate-x-[1.9em] max-sm:translate-y-[1.2em]">🎬</Emoji>
+              <Emoji className="translate-y-[-.08em] rotate-18 max-sm:-translate-x-[1.4em]">🍿</Emoji>
             </span>{" "}
             <span className="block">on top?</span>
           </h1>
@@ -76,8 +76,8 @@ export function Landing({
 
 /**
  * Sits at the end of a line of text, so it can't cover that line's letters. The
- * second one hangs down beside the last line, which is shorter. On phones it
- * moves further left to stay clear of the projector.
+ * first one hangs down beside the last line, which is shorter. On phones both
+ * move left to stay clear of the projector.
  */
 function Emoji({
   className,
